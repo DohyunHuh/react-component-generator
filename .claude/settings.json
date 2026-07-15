@@ -10,5 +10,19 @@
       "Bash(cat .env*)",
       "Bash(cat *secrets*)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "bun run test || { echo 'Tests failed' >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
   }
 }
